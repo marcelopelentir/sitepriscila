@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Priscila Mendes · Nutricionista UAN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sage:       #6B8C6E;
+      --sage-light: #A3BC9A;
+      --sage-dark:  #3D5C40;
+      --cream:      #F7F3ED;
+      --warm-white: #FDFAF6;
+      --charcoal:   #1C1C1A;
+      --mid:        #4A4A47;
+      --border:     rgba(107,140,110,0.18);
+      --gold:       #C9A96E;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--warm-white);
+      color: var(--charcoal);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* ─── CURSOR ─────────────────────────────────── */
+    .cursor {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--sage);
+      position: fixed; top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform .15s ease, opacity .2s;
+      mix-blend-mode: multiply;
+    }
+    .cursor-ring {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--sage);
+      position: fixed; top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9998;
+      transition: transform .35s cubic-bezier(.25,.46,.45,.94), opacity .25s;
+      mix-blend-mode: multiply;
+    }
+
+    /* ─── NAV ─────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 4vw;
+      background: rgba(253,250,246,0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid transparent;
+      transition: border-color .4s, box-shadow .4s;
+    }
+    nav.scrolled {
+      border-color: var(--border);
+      box-shadow: 0 2px 24px rgba(0,0,0,0.04);
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 500;
+      letter-spacing: .04em;
+      color: var(--charcoal);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--sage); }
+    .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+    .nav-links a {
+      font-size: .82rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--mid);
+      text-decoration: none;
+      transition: color .25s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0; right: 0;
+      height: 1px;
+      background: var(--sage);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s ease;
+    }
+    .nav-links a:hover { color: var(--sage-dark); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+    .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--charcoal); transition: .3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--warm-white);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.4rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      color: var(--charcoal);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .mobile-menu a:hover { color: var(--sage); }
+
+    /* ─── HERO ────────────────────────────────────── */
+    #hero {
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 10rem 4vw 6rem 8vw;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-eyebrow {
+      font-size: .78rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 1.8rem;
+      opacity: 0;
+      animation: fadeUp .8s .3s forwards;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.2rem, 5.5vw, 5.8rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--charcoal);
+      opacity: 0;
+      animation: fadeUp .9s .45s forwards;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--sage);
+    }
+    .hero-sub {
+      margin-top: 1.8rem;
+      font-size: 1rem;
+      color: var(--mid);
+      max-width: 400px;
+      line-height: 1.75;
+      opacity: 0;
+      animation: fadeUp .9s .6s forwards;
+    }
+    .hero-cta {
+      margin-top: 3rem;
+      display: flex; gap: 1.2rem; flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp .9s .75s forwards;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: .6rem;
+      background: var(--sage-dark);
+      color: #fff;
+      padding: .9rem 2rem;
+      border-radius: 2px;
+      font-size: .85rem;
+      letter-spacing: .08em;
+      text-decoration: none;
+      transition: background .25s, transform .2s;
+    }
+    .btn-primary:hover { background: var(--sage); transform: translateY(-2px); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: .6rem;
+      border: 1.5px solid var(--sage-dark);
+      color: var(--sage-dark);
+      padding: .9rem 2rem;
+      border-radius: 2px;
+      font-size: .85rem;
+      letter-spacing: .08em;
+      text-decoration: none;
+      transition: background .25s, color .25s, transform .2s;
+    }
+    .btn-outline:hover { background: var(--sage-dark); color: #fff; transform: translateY(-2px); }
+
+    /* Hero decorative line */
+    .hero-line {
+      position: absolute;
+      left: 0; top: 50%;
+      width: 60px; height: 1px;
+      background: var(--sage);
+      transform: translateY(-50%);
+      opacity: 0;
+      animation: lineGrow 1s .9s forwards;
+    }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-img-wrapper {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .hero-img-wrapper::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(107,140,110,0.3) 0%, rgba(107,140,110,0.05) 60%);
+      z-index: 1;
+    }
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 30% 50%, rgba(107,140,110,0.12) 0%, transparent 60%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%236B8C6E' fill-opacity='0.06'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      z-index: 0;
+    }
+    .hero-photo-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(160deg, #e8f0e8 0%, #d4e4d4 50%, #c2d8c4 100%);
+    }
+    .hero-photo-placeholder svg {
+      width: 55%;
+      opacity: .25;
+    }
+
+    /* Floating badge */
+    .hero-badge {
+      position: absolute;
+      bottom: 3rem; left: -2rem;
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      padding: 1.2rem 1.6rem;
+      border-radius: 4px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+      z-index: 3;
+      opacity: 0;
+      animation: fadeUp .8s 1.1s forwards;
+    }
+    .hero-badge-num {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 300;
+      color: var(--sage-dark);
+      line-height: 1;
+    }
+    .hero-badge-label {
+      font-size: .72rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-top: .3rem;
+    }
+
+    /* ─── SECTION SHARED ──────────────────────────── */
+    section { padding: 7rem 8vw; }
+    .section-eyebrow {
+      font-size: .75rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--charcoal);
+    }
+    .section-title em { font-style: italic; color: var(--sage); }
+    .divider {
+      width: 40px; height: 1px;
+      background: var(--sage);
+      margin: 1.8rem 0;
+    }
+
+    /* ─── ABOUT ───────────────────────────────────── */
+    #sobre {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+      background: var(--cream);
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-card {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2.4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: linear-gradient(to bottom, var(--sage), var(--sage-light));
+    }
+    .about-quote {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--charcoal);
+      line-height: 1.5;
+      margin-bottom: 1.2rem;
+    }
+    .about-quote-author {
+      font-size: .78rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+    .credentials {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .cred-item {
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 1rem 1.2rem;
+      background: var(--warm-white);
+    }
+    .cred-icon { font-size: 1.3rem; margin-bottom: .4rem; }
+    .cred-label {
+      font-size: .72rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: .3rem;
+    }
+    .cred-value { font-size: .88rem; color: var(--charcoal); }
+
+    .about-text p { color: var(--mid); margin-bottom: 1.2rem; font-size: .97rem; }
+    .about-text p strong { color: var(--charcoal); font-weight: 500; }
+
+    /* ─── SERVICES ────────────────────────────────── */
+    #servicos { background: var(--warm-white); }
+    .services-header { max-width: 600px; margin-bottom: 4rem; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .service-card {
+      background: var(--warm-white);
+      padding: 2.8rem 2.2rem;
+      position: relative;
+      overflow: hidden;
+      transition: background .3s;
+      cursor: default;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--sage), var(--sage-light));
+      transform: scaleX(0);
+      transition: transform .35s ease;
+    }
+    .service-card:hover { background: #f5f9f5; }
+    .service-card:hover::after { transform: scaleX(1); }
+    .service-icon {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: rgba(107,140,110,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 1.6rem;
+      transition: background .3s;
+    }
+    .service-card:hover .service-icon { background: rgba(107,140,110,0.18); }
+    .service-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--charcoal);
+      margin-bottom: .8rem;
+    }
+    .service-desc { font-size: .88rem; color: var(--mid); line-height: 1.7; }
+    .service-tag {
+      display: inline-block;
+      margin-top: 1.4rem;
+      font-size: .7rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--sage);
+      border: 1px solid var(--sage-light);
+      padding: .3rem .8rem;
+      border-radius: 2px;
+    }
+
+    /* ─── CLIENTS / SEGMENTS ──────────────────────── */
+    #segmentos {
+      background: var(--sage-dark);
+      color: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+    #segmentos::before {
+      content: '';
+      position: absolute;
+      top: -40%; right: -10%;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(163,188,154,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    #segmentos .section-title { color: var(--cream); }
+    #segmentos .section-eyebrow { color: var(--sage-light); }
+    #segmentos .divider { background: var(--sage-light); }
+
+    .segments-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      margin-top: 3.5rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .segment-item {
+      padding: 2.4rem 1.8rem;
+      background: rgba(255,255,255,0.03);
+      text-align: center;
+      transition: background .25s;
+      cursor: default;
+    }
+    .segment-item:hover { background: rgba(255,255,255,0.07); }
+    .segment-emoji { font-size: 2rem; margin-bottom: 1rem; }
+    .segment-name {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: .4rem;
+    }
+    .segment-sub { font-size: .78rem; color: rgba(247,243,237,0.55); }
+
+    /* ─── PROCESS ─────────────────────────────────── */
+    #processo {
+      background: var(--cream);
+    }
+    .process-header { max-width: 560px; margin-bottom: 5rem; }
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: 6%;
+      right: 6%;
+      height: 1px;
+      background: linear-gradient(90deg, var(--sage-light), var(--sage), var(--sage-light));
+      z-index: 0;
+    }
+    .step {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      padding: 0 1.5rem;
+    }
+    .step-num {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: var(--warm-white);
+      border: 1.5px solid var(--sage);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 300;
+      color: var(--sage-dark);
+      margin: 0 auto 1.5rem;
+      transition: background .25s, color .25s;
+    }
+    .step:hover .step-num { background: var(--sage-dark); color: var(--cream); border-color: var(--sage-dark); }
+    .step-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--charcoal);
+      margin-bottom: .5rem;
+    }
+    .step-desc { font-size: .82rem; color: var(--mid); line-height: 1.65; }
+
+    /* ─── CONTACT ─────────────────────────────────── */
+    #contato {
+      background: var(--warm-white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+    .contact-info-block { padding-top: 1rem; }
+    .contact-info-block p { color: var(--mid); font-size: .95rem; margin-bottom: 2.5rem; line-height: 1.75; }
+    .contact-item {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 1.2rem;
+      text-decoration: none;
+      color: var(--charcoal);
+      transition: color .2s;
+      font-size: .92rem;
+    }
+    .contact-item:hover { color: var(--sage); }
+    .contact-item-icon {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: rgba(107,140,110,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      transition: background .25s;
+    }
+    .contact-item:hover .contact-item-icon { background: rgba(107,140,110,0.2); }
+
+    .social-row { display: flex; gap: 1rem; margin-top: 2.4rem; }
+    .social-btn {
+      display: inline-flex; align-items: center; gap: .6rem;
+      padding: .7rem 1.4rem;
+      border: 1.5px solid var(--border);
+      border-radius: 2px;
+      font-size: .8rem;
+      letter-spacing: .08em;
+      text-decoration: none;
+      color: var(--mid);
+      transition: border-color .25s, color .25s, background .25s;
+    }
+    .social-btn:hover { border-color: var(--sage); color: var(--sage-dark); background: rgba(107,140,110,0.06); }
+
+    /* Form */
+    .contact-form { background: var(--cream); padding: 2.8rem; border-radius: 4px; border: 1px solid var(--border); }
+    .form-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: var(--charcoal);
+      margin-bottom: 1.8rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label {
+      display: block;
+      font-size: .72rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: .5rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: .75rem 1rem;
+      font-family: var(--font-body);
+      font-size: .9rem;
+      color: var(--charcoal);
+      outline: none;
+      transition: border-color .25s, box-shadow .25s;
+      appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--sage);
+      box-shadow: 0 0 0 3px rgba(107,140,110,0.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-submit {
+      width: 100%;
+      background: var(--sage-dark);
+      color: #fff;
+      border: none;
+      padding: 1rem;
+      border-radius: 2px;
+      font-family: var(--font-body);
+      font-size: .88rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: .4rem;
+      transition: background .25s, transform .2s;
+    }
+    .form-submit:hover { background: var(--sage); transform: translateY(-1px); }
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+      color: var(--sage-dark);
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-style: italic;
+    }
+
+    /* ─── FOOTER ──────────────────────────────────── */
+    footer {
+      background: var(--charcoal);
+      color: rgba(247,243,237,0.5);
+      padding: 2.4rem 8vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: .78rem;
+      letter-spacing: .06em;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--cream);
+      text-decoration: none;
+      font-weight: 400;
+    }
+    .footer-logo span { color: var(--sage-light); }
+
+    /* ─── ANIMATIONS ──────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes lineGrow {
+      from { opacity: 0; transform: translateY(-50%) scaleX(0); }
+      to   { opacity: 1; transform: translateY(-50%) scaleX(1); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .75s ease, transform .75s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ──────────────────────────────── */
+    @media (max-width: 1024px) {
+      #hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 10rem 6vw 6rem; }
+      #sobre { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .segments-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-steps { grid-template-columns: repeat(2, 1fr); row-gap: 3rem; }
+      .process-steps::before { display: none; }
+      #contato { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      section { padding: 5rem 6vw; }
+      .services-grid { grid-template-columns: 1fr; }
+      .segments-grid { grid-template-columns: repeat(2, 1fr); }
+      .form-row { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .cursor, .cursor-ring { display: none; }
+      .credentials { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .segments-grid { grid-template-columns: 1fr 1fr; }
+      .process-steps { grid-template-columns: 1fr; }
+      .hero-badge { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Navigation -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Priscila <span>Mendes</span></a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#segmentos">Segmentos</a></li>
+    <li><a href="#processo">Processo</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#sobre" class="menu-link">Sobre</a>
+  <a href="#servicos" class="menu-link">Serviços</a>
+  <a href="#segmentos" class="menu-link">Segmentos</a>
+  <a href="#processo" class="menu-link">Processo</a>
+  <a href="#contato" class="menu-link">Contato</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-line"></div>
+    <p class="hero-eyebrow">Nutricionista · CRN · UAN</p>
+    <h1 class="hero-title">
+      Nutrição<br>
+      <em>Institucional</em><br>
+      com Excelência
+    </h1>
+    <p class="hero-sub">
+      Responsabilidade técnica e consultoria especializada para empresas que valorizam saúde, conformidade e qualidade na alimentação coletiva.
+    </p>
+    <div class="hero-cta">
+      <a href="#contato" class="btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .81h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        Solicitar Proposta
+      </a>
+      <a href="#servicos" class="btn-outline">
+        Ver Serviços
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-wrapper">
+      <div class="hero-pattern"></div>
+      <div class="hero-photo-placeholder">
+        <!-- Decorative botanical SVG -->
+        <svg viewBox="0 0 200 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="100" cy="80" rx="30" ry="50" stroke="#6B8C6E" stroke-width="1.5" fill="none"/>
+          <path d="M100 130 C100 200 60 250 60 280" stroke="#6B8C6E" stroke-width="1.5"/>
+          <ellipse cx="60" cy="160" rx="22" ry="36" stroke="#6B8C6E" stroke-width="1.2" fill="none" transform="rotate(-25 60 160)"/>
+          <ellipse cx="140" cy="170" rx="22" ry="36" stroke="#6B8C6E" stroke-width="1.2" fill="none" transform="rotate(25 140 170)"/>
+          <path d="M60 160 Q100 150 100 165" stroke="#6B8C6E" stroke-width="1"/>
+          <path d="M140 170 Q100 155 100 170" stroke="#6B8C6E" stroke-width="1"/>
+          <circle cx="100" cy="78" r="4" fill="#6B8C6E" opacity=".3"/>
+        </svg>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <div class="hero-badge-num">+8</div>
+      <div class="hero-badge-label">Anos de atuação</div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="about-visual reveal">
+    <div class="about-card">
+      <p class="about-quote">"Alimentação coletiva de qualidade é responsabilidade técnica e cuidado com pessoas."</p>
+      <p class="about-quote-author">— Priscila Mendes, Nutricionista</p>
+    </div>
+    <div class="credentials">
+      <div class="cred-item">
+        <div class="cred-icon">🎓</div>
+        <div class="cred-label">Formação</div>
+        <div class="cred-value">Nutrição · Especialista UAN</div>
+      </div>
+      <div class="cred-item">
+        <div class="cred-icon">📋</div>
+        <div class="cred-label">Registro</div>
+        <div class="cred-value">CRN Ativo · Regularizado</div>
+      </div>
+      <div class="cred-item">
+        <div class="cred-icon">🏢</div>
+        <div class="cred-label">Atuação</div>
+        <div class="cred-value">Alimentação Coletiva</div>
+      </div>
+      <div class="cred-item">
+        <div class="cred-icon">📍</div>
+        <div class="cred-label">Região</div>
+        <div class="cred-value">Curitiba e região</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-text reveal">
+    <p class="section-eyebrow">Sobre Mim</p>
+    <h2 class="section-title">Expertise em <em>nutrição</em> para ambientes institucionais</h2>
+    <div class="divider"></div>
+    <p>Sou <strong>Priscila Mendes</strong>, nutricionista com atuação especializada em Unidades de Alimentação e Nutrição (UAN). Meu trabalho é garantir que empresas, restaurantes industriais, escolas e indústrias operem com segurança alimentar, eficiência e qualidade nutricional.</p>
+    <p>Como <strong>Responsável Técnica (RT)</strong>, assumo a responsabilidade legal e técnica pela operação de unidades de alimentação, assegurando conformidade com a legislação sanitária vigente, boas práticas de fabricação e processos seguros do início ao fim.</p>
+    <p>Acredito que a nutrição coletiva vai além das refeições: ela é um pilar de produtividade, bem-estar e imagem corporativa. Atuo de forma próxima, estratégica e personalizada para cada cliente.</p>
+    <a href="#contato" class="btn-primary" style="margin-top:1.6rem;display:inline-flex;">
+      Vamos conversar
+      <svg style="margin-left:.5rem" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="services-header reveal">
+    <p class="section-eyebrow">O que ofereço</p>
+    <h2 class="section-title">Serviços <em>especializados</em> para sua empresa</h2>
+    <div class="divider"></div>
+    <p style="color:var(--mid);font-size:.95rem;">Soluções técnicas completas para garantir a conformidade e a excelência operacional da sua unidade de alimentação.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">⚖️</div>
+      <h3 class="service-title">Responsabilidade Técnica</h3>
+      <p class="service-desc">Assunção da RT perante o CRN e órgãos sanitários. Visitas periódicas, laudos, registros e toda a documentação exigida pela legislação.</p>
+      <span class="service-tag">Obrigatório por lei</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🔍</div>
+      <h3 class="service-title">Auditoria e Diagnóstico</h3>
+      <p class="service-desc">Avaliação completa das condições higiênico-sanitárias, boas práticas, infraestrutura e processos. Relatório detalhado com plano de ação.</p>
+      <span class="service-tag">Diagnóstico inicial</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">📋</div>
+      <h3 class="service-title">Implantação de BPF/APPCC</h3>
+      <p class="service-desc">Elaboração e implementação de Boas Práticas de Fabricação e sistema APPCC para garantir a segurança alimentar na sua UAN.</p>
+      <span class="service-tag">Conformidade sanitária</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🥗</div>
+      <h3 class="service-title">Planejamento de Cardápios</h3>
+      <p class="service-desc">Elaboração de cardápios equilibrados, nutritivos e dentro do orçamento. Adequação para PAT, controle de custos e análise nutricional.</p>
+      <span class="service-tag">PAT · Fichas técnicas</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">📊</div>
+      <h3 class="service-title">Consultoria Operacional</h3>
+      <p class="service-desc">Análise de indicadores, controle de desperdício, gestão de estoque, treinamento de equipes e otimização dos processos produtivos.</p>
+      <span class="service-tag">Eficiência e redução de custos</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🎓</div>
+      <h3 class="service-title">Treinamento de Equipes</h3>
+      <p class="service-desc">Capacitação dos colaboradores em higiene pessoal, manipulação segura de alimentos, controle de temperatura e boas práticas.</p>
+      <span class="service-tag">Capacitação contínua</span>
+    </div>
+  </div>
+</section>
+
+<!-- SEGMENTOS -->
+<section id="segmentos">
+  <div class="reveal">
+    <p class="section-eyebrow">Quem atendo</p>
+    <h2 class="section-title">Segmentos <em>atendidos</em></h2>
+    <div class="divider"></div>
+    <p style="color:rgba(247,243,237,0.65);font-size:.95rem;max-width:520px;">Atuo em diferentes segmentos que exigem responsável técnico habilitado e/ou consultoria especializada em alimentação coletiva.</p>
+  </div>
+  <div class="segments-grid reveal">
+    <div class="segment-item">
+      <div class="segment-emoji">🏭</div>
+      <div class="segment-name">Indústrias</div>
+      <div class="segment-sub">Restaurantes industriais · PAT</div>
+    </div>
+    <div class="segment-item">
+      <div class="segment-emoji">🏫</div>
+      <div class="segment-name">Escolas</div>
+      <div class="segment-sub">PNAE · Nutrição escolar</div>
+    </div>
+    <div class="segment-item">
+      <div class="segment-emoji">🍽️</div>
+      <div class="segment-name">Restaurantes</div>
+      <div class="segment-sub">Vigilância sanitária · RT</div>
+    </div>
+    <div class="segment-item">
+      <div class="segment-emoji">🏥</div>
+      <div class="segment-name">Saúde</div>
+      <div class="segment-sub">Hospitais · Clínicas · UBS</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section id="processo">
+  <div class="process-header reveal">
+    <p class="section-eyebrow">Como trabalho</p>
+    <h2 class="section-title">Do primeiro contato à <em>excelência</em> operacional</h2>
+    <div class="divider"></div>
+    <p style="color:var(--mid);font-size:.95rem;">Um processo claro e estruturado para garantir resultados concretos desde o início.</p>
+  </div>
+  <div class="process-steps">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <h3 class="step-title">Diagnóstico Inicial</h3>
+      <p class="step-desc">Visita técnica para entender a realidade da operação, identificar pontos críticos e oportunidades de melhoria.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02</div>
+      <h3 class="step-title">Proposta Personalizada</h3>
+      <p class="step-desc">Elaboração de proposta técnica e comercial adequada às necessidades específicas da empresa.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03</div>
+      <h3 class="step-title">Implementação</h3>
+      <p class="step-desc">Execução das ações previstas com acompanhamento próximo, treinamento e documentação técnica completa.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">04</div>
+      <h3 class="step-title">Monitoramento</h3>
+      <p class="step-desc">Visitas periódicas, relatórios, auditorias internas e ajustes contínuos para manter a conformidade e a qualidade.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="contact-info-block reveal">
+    <p class="section-eyebrow">Contato</p>
+    <h2 class="section-title">Vamos <em>conversar</em> sobre sua empresa?</h2>
+    <div class="divider"></div>
+    <p>Seja para assumir a responsabilidade técnica, realizar uma auditoria ou iniciar uma consultoria, estou à disposição para entender as necessidades da sua operação.</p>
+
+    <a href="https://wa.me/5541996105204" target="_blank" class="contact-item">
+      <div class="contact-item-icon">📱</div>
+      (41) 99610-5204
+    </a>
+    <a href="https://www.instagram.com/priscilamendes_nutri/" target="_blank" class="contact-item">
+      <div class="contact-item-icon">📸</div>
+      @priscilamendes_nutri
+    </a>
+
+    <div class="social-row">
+      <a href="https://wa.me/5541996105204" target="_blank" class="social-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.557 4.123 1.528 5.858L.057 23.857a.5.5 0 00.614.614l6.054-1.47A11.947 11.947 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.793 9.793 0 01-4.949-1.338l-.356-.212-3.654.887.902-3.565-.231-.366A9.795 9.795 0 012.182 12C2.182 6.566 6.566 2.182 12 2.182S21.818 6.566 21.818 12 17.434 21.818 12 21.818z"/></svg>
+        WhatsApp
+      </a>
+      <a href="https://www.instagram.com/priscilamendes_nutri/" target="_blank" class="social-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        Instagram
+      </a>
+    </div>
+  </div>
+
+  <div class="contact-form reveal">
+    <h3 class="form-title">Solicite uma proposta</h3>
+    <div id="formContent">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nome completo</label>
+          <input type="text" id="nome" placeholder="Seu nome" />
+        </div>
+        <div class="form-group">
+          <label>Empresa</label>
+          <input type="text" id="empresa" placeholder="Nome da empresa" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>E-mail</label>
+          <input type="email" id="email" placeholder="email@empresa.com" />
+        </div>
+        <div class="form-group">
+          <label>Telefone / WhatsApp</label>
+          <input type="tel" id="telefone" placeholder="(00) 00000-0000" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Segmento</label>
+        <select id="segmento">
+          <option value="">Selecione o segmento</option>
+          <option>Indústria / Restaurante corporativo</option>
+          <option>Escola / Educação</option>
+          <option>Restaurante comercial</option>
+          <option>Saúde (hospital, clínica, UBS)</option>
+          <option>Outro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Mensagem</label>
+        <textarea id="mensagem" placeholder="Conte um pouco sobre a sua necessidade..."></textarea>
+      </div>
+      <button class="form-submit" onclick="enviarFormulario()">Enviar Mensagem →</button>
+    </div>
+    <div class="form-success" id="formSuccess">
+      ✅ Mensagem enviada com sucesso!<br>
+      <span style="font-family:var(--font-body);font-size:.9rem;color:var(--mid);">Retornarei em breve pelo WhatsApp ou e-mail.</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">Priscila <span>Mendes</span> · Nutricionista</a>
+  <span>© 2025 · Todos os direitos reservados</span>
+  <span>CRN · Nutricionista UAN</span>
+</footer>
+
+<script>
+  // ── Cursor ───────────────────────────────────────────
+  const cursor = document.getElementById('cursor');
+  const ring   = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * .1;
+    ry += (my - ry) * .1;
+    ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // ── Navbar scroll ───────────────────────────────────
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // ── Hamburger ───────────────────────────────────────
+  const hamburger   = document.getElementById('hamburger');
+  const mobileMenu  = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  document.querySelectorAll('.menu-link').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  });
+
+  // ── Scroll reveal ───────────────────────────────────
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => io.observe(el));
+
+  // ── Form submit → WhatsApp ──────────────────────────
+  function enviarFormulario() {
+    const nome      = document.getElementById('nome').value.trim();
+    const empresa   = document.getElementById('empresa').value.trim();
+    const email     = document.getElementById('email').value.trim();
+    const telefone  = document.getElementById('telefone').value.trim();
+    const segmento  = document.getElementById('segmento').value;
+    const mensagem  = document.getElementById('mensagem').value.trim();
+
+    if (!nome || !email) {
+      alert('Por favor, preencha ao menos nome e e-mail.');
+      return;
+    }
+
+    const texto = encodeURIComponent(
+      `Olá, Priscila! 👋\n\nSolicito uma proposta:\n\n` +
+      `• *Nome:* ${nome}\n` +
+      `• *Empresa:* ${empresa || 'Não informado'}\n` +
+      `• *E-mail:* ${email}\n` +
+      `• *Telefone:* ${telefone || 'Não informado'}\n` +
+      `• *Segmento:* ${segmento || 'Não informado'}\n\n` +
+      `*Mensagem:*\n${mensagem || 'Gostaria de conhecer seus serviços.'}`
+    );
+
+    window.open(`https://wa.me/5541996105204?text=${texto}`, '_blank');
+
+    document.getElementById('formContent').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  }
+
+  // ── Smooth active nav highlight ─────────────────────
+  const sections = document.querySelectorAll('section[id]');
+  const navAs = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 200) current = s.id;
+    });
+    navAs.forEach(a => {
+      a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--sage-dark)' : '';
+    });
+  });
+</script>
+</body>
+</html>
